@@ -12,6 +12,7 @@ function QuestionPage({ onNext }) {
   const [isEscaping, setIsEscaping] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [showButtons, setShowButtons] = useState(false);
+  const [selectedButton, setSelectedButton] = useState(null);
   const yesButtonRef = useRef(null);
   const containerRef = useRef(null);
   const cooldownTimeoutRef = useRef(null);
@@ -176,6 +177,9 @@ function QuestionPage({ onNext }) {
       return;
     }
 
+    // Set selected state for visual feedback
+    setSelectedButton('yes');
+
     if (isUnlocked) {
       // Button is unlocked, allow transition
       onNext();
@@ -202,11 +206,11 @@ function QuestionPage({ onNext }) {
     }
   };
 
-  // Show buttons after 5 seconds
+  // Show buttons after 3 seconds
   useEffect(() => {
     const timer = setTimeout(() => {
       setShowButtons(true);
-    }, 5000);
+    }, 3000);
 
     return () => clearTimeout(timer);
   }, []);
@@ -245,6 +249,7 @@ function QuestionPage({ onNext }) {
   };
 
   const handleNoClick = () => {
+    setSelectedButton('no');
     setShowModal(true);
     setTimeout(() => {
       onNext();
@@ -270,15 +275,15 @@ function QuestionPage({ onNext }) {
           >
             <button 
               ref={yesButtonRef}
-              className={`glow-button yes-button ${isEscaping ? 'escaping' : ''}`}
+              className={`glow-button yes-button ${isEscaping ? 'escaping' : ''} ${selectedButton === 'yes' ? 'selected' : ''}`}
               onClick={handleYesClick}
               onMouseEnter={handleMouseEnter}
               onTouchStart={handleTouchStart}
             >
-              YES 💕
+              YES 💖
             </button>
             <button 
-              className="glow-button no-button"
+              className={`glow-button no-button ${selectedButton === 'no' ? 'selected' : ''}`}
               onClick={handleNoClick}
             >
               NO 😜

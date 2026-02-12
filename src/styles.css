@@ -305,9 +305,28 @@ body {
 
 .yes-button {
   position: relative;
-  transition: top 0.15s ease-out, left 0.15s ease-out;
-  background: linear-gradient(135deg, #ff6b9d 0%, #ff1493 100%);
+  transition: top 0.15s ease-out, left 0.15s ease-out, background-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+  background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+  color: #333;
+  font-weight: bold;
+  font-size: 1.2rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
   z-index: 10;
+}
+
+.yes-button.selected {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.yes-button.selected {
+  background-color: #ff4d6d;
+  color: white;
+  box-shadow: 0 0 10px rgba(255, 77, 109, 0.6);
+}
+
+.yes-button.selected:hover {
+  background-color: #ff335c;
+  box-shadow: 0 0 15px rgba(255, 77, 109, 0.8);
 }
 
 .yes-button.escaping {
@@ -322,6 +341,13 @@ body {
   z-index: 5;
   background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
   color: #333;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+}
+
+.no-button.selected {
+  background-color: #ff4d6d;
+  color: white;
+  box-shadow: 0 0 10px rgba(255, 77, 109, 0.6);
 }
 
 /* Modal Styles */
