@@ -4,7 +4,7 @@ const ESCAPE_LIMIT = 20;
 
 function QuestionPage({ onNext }) {
   const [showModal, setShowModal] = useState(false);
-  const [escapeCount, setEscapeCount] = useState(0);
+  const [, setEscapeCount] = useState(0);
   const [isUnlocked, setIsUnlocked] = useState(false);
   const [showChallengeModal, setShowChallengeModal] = useState(false);
   const [wrongAnswer, setWrongAnswer] = useState(false);

@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from 'react';
 
+const messages = [
+  "Ever since you came into my life, even my WiFi feels stronger 📶❤️",
+  "Life without you? Error 404. Happiness not found."
+];
+
 function MessagePage({ onNext }) {
   const [currentLine, setCurrentLine] = useState(0);
   const [displayText, setDisplayText] = useState('');
   const [showButton, setShowButton] = useState(false);
-  
-  const messages = [
-    "Ever since you came into my life, even my WiFi feels stronger 📶❤️",
-    "Life without you? Error 404. Happiness not found."
-  ];
 
   useEffect(() => {
     if (currentLine < messages.length) {
